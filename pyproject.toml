@@ -1,0 +1,23 @@
+[project]
+name = "comfyui-nd-h3-refloaders"
+version = "1.0.0"
+description = "Standalone MiniMax H3 reference loaders for ComfyUI: Media Loader, RefMod and RefPack stacks, one numbering for every reference, a unified encoder, a Reference Map for LLMs and a prompt box with @-mentions."
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+classifiers = ["Operating System :: OS Independent"]
+# PyAV is only needed for video references; left unpinned to avoid clashing with other packs.
+dependencies = ["av", "safetensors"]
+
+[project.urls]
+Repository = "https://github.com/neural-dreamer/ComfyUI-ND-H3-RefLoaders"
+"Bug Tracker" = "https://github.com/neural-dreamer/ComfyUI-ND-H3-RefLoaders/issues"
+
+[tool.comfy]
+PublisherId = "neural-dreamer"
+DisplayName = "ND H3 RefLoaders"
+Icon = ""
+requires-comfyui = ">=0.46.0"
+
+[tool.pytest.ini_options]
+testpaths = ["tests/py"]
+markers = ["h3: needs real MiniMax H3 weights (skipped by default)"]

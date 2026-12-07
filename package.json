@@ -1,0 +1,6 @@
+{
+  "name": "comfyui-nd-h3-refloaders-tests",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test tests/js/*.test.mjs" }
+}

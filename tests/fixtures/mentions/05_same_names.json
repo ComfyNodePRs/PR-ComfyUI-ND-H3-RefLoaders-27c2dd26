@@ -1,0 +1,76 @@
+{
+ "description": {
+  "task": "h3_video",
+  "refmods": [
+   {
+    "name": "Twin",
+    "rows": [
+     {
+      "channel": "look",
+      "kind": "image",
+      "strength": 1.0
+     }
+    ]
+   },
+   {
+    "name": "Twin",
+    "rows": [
+     {
+      "channel": "look",
+      "kind": "image",
+      "strength": 1.0
+     },
+     {
+      "channel": "voice",
+      "kind": "audio",
+      "strength": 1.0
+     }
+    ]
+   }
+  ],
+  "refpacks": [
+   {
+    "name": "Twin",
+    "role": "subject",
+    "role_id": 1,
+    "entries": [
+     {
+      "kind": "image"
+     }
+    ]
+   }
+  ]
+ },
+ "text": "@Mod:Twin @Mod:Twin#2 @Mod:Twin#3 @Pack:Twin @Mod:[Twin]#2.Voice",
+ "expected": {
+  "resolved": "<Picture 1> <Picture 2> <Audio 1> Twin <Subject 1> <Audio 1>",
+  "mentions": [
+   [
+    "@Mod:Twin",
+    "ambiguous",
+    "<Picture 1>"
+   ],
+   [
+    "@Mod:Twin#2",
+    "ok",
+    "<Picture 2> <Audio 1>"
+   ],
+   [
+    "@Mod:Twin#3",
+    "missing",
+    "Twin"
+   ],
+   [
+    "@Pack:Twin",
+    "ok",
+    "<Subject 1>"
+   ],
+   [
+    "@Mod:[Twin]#2.Voice",
+    "ok",
+    "<Audio 1>"
+   ]
+  ],
+  "warnings": 2
+ }
+}

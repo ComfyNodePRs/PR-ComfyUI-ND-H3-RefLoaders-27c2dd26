@@ -1,0 +1,242 @@
+{
+ "description": {
+  "task": "h3_video",
+  "media": {
+   "pictures": [
+    {
+     "uid": "u1",
+     "name": "anna_face.png"
+    },
+    {
+     "uid": "u2",
+     "name": "street.png"
+    }
+   ],
+   "videos": [
+    {
+     "uid": "u3",
+     "name": "walk.mp4",
+     "paired_audio": true
+    }
+   ],
+   "audios": [
+    {
+     "uid": "u4",
+     "name": "rain.wav"
+    }
+   ]
+  },
+  "refmods": [
+   {
+    "name": "Hero",
+    "file": "characters/hero_visual",
+    "rows": [
+     {
+      "channel": "look",
+      "kind": "image",
+      "strength": 1.0
+     },
+     {
+      "channel": "look",
+      "kind": "image",
+      "strength": 1.0
+     },
+     {
+      "channel": "voice",
+      "kind": "audio",
+      "strength": 1.0
+     }
+    ],
+    "meta": {
+     "subject_name": "Hero",
+     "concept_type": "identity"
+    }
+   },
+   {
+    "name": "Robot",
+    "file": "robots/robot",
+    "rows": [
+     {
+      "channel": "look",
+      "kind": "video",
+      "strength": 1.0
+     }
+    ]
+   }
+  ],
+  "refpacks": [
+   {
+    "name": "Anna",
+    "file": "chars/anna.safetensors",
+    "role": "character",
+    "role_id": 1,
+    "entries": [
+     {
+      "kind": "image"
+     },
+     {
+      "kind": "image"
+     },
+     {
+      "kind": "image"
+     }
+    ]
+   },
+   {
+    "name": "Jacket",
+    "file": "outfits/jacket.safetensors",
+    "role": "outfit",
+    "role_id": 1,
+    "entries": [
+     {
+      "kind": "image"
+     }
+    ]
+   },
+   {
+    "name": "Dance",
+    "file": "motion/dance.safetensors",
+    "role": "motion",
+    "role_id": 1,
+    "entries": [
+     {
+      "kind": "video"
+     }
+    ]
+   }
+  ]
+ },
+ "expected": {
+  "labels": [
+   [
+    "m:pic:u1",
+    "<Picture 1>"
+   ],
+   [
+    "m:pic:u2",
+    "<Picture 2>"
+   ],
+   [
+    "m:vaud:u3",
+    "<Audio 1>"
+   ],
+   [
+    "m:vid:u3",
+    "<Video 1>"
+   ],
+   [
+    "m:aud:u4",
+    "<Audio 2>"
+   ],
+   [
+    "r:Hero:look:1",
+    "<Picture 3>"
+   ],
+   [
+    "r:Hero:look:2",
+    "<Picture 4>"
+   ],
+   [
+    "r:Hero:voice:1",
+    "<Audio 3>"
+   ],
+   [
+    "r:Robot:look:1",
+    "<Video 2>"
+   ],
+   [
+    "p:Anna:0:1",
+    "<Picture 5>"
+   ],
+   [
+    "p:Anna:1:1",
+    "<Picture 6>"
+   ],
+   [
+    "p:Anna:2:1",
+    "<Picture 7>"
+   ],
+   [
+    "p:Jacket:0:1",
+    "<Picture 8>"
+   ],
+   [
+    "p:Dance:0:1",
+    "<Video 3>"
+   ]
+  ],
+  "counts": {
+   "image": 8,
+   "video": 3,
+   "audio": 3
+  },
+  "groups": [
+   {
+    "source": "refmod",
+    "name": "Hero",
+    "labels": [
+     "<Picture 3>",
+     "<Picture 4>",
+     "<Audio 3>"
+    ],
+    "first_copy": [
+     "<Picture 3>",
+     "<Audio 3>"
+    ],
+    "enabled": true
+   },
+   {
+    "source": "refmod",
+    "name": "Robot",
+    "labels": [
+     "<Video 2>"
+    ],
+    "first_copy": [
+     "<Video 2>"
+    ],
+    "enabled": true
+   },
+   {
+    "source": "refpack",
+    "name": "Anna",
+    "labels": [
+     "<Picture 5>",
+     "<Picture 6>",
+     "<Picture 7>"
+    ],
+    "first_copy": [
+     "<Picture 5>",
+     "<Picture 6>",
+     "<Picture 7>"
+    ],
+    "alias": "<Character 1>",
+    "subject": "<Subject 1>",
+    "enabled": true
+   },
+   {
+    "source": "refpack",
+    "name": "Jacket",
+    "labels": [
+     "<Picture 8>"
+    ],
+    "first_copy": [
+     "<Picture 8>"
+    ],
+    "alias": "<Outfit 1>",
+    "enabled": true
+   },
+   {
+    "source": "refpack",
+    "name": "Dance",
+    "labels": [
+     "<Video 3>"
+    ],
+    "first_copy": [
+     "<Video 3>"
+    ],
+    "alias": "<Motion 1>",
+    "enabled": true
+   }
+  ]
+ }
+}

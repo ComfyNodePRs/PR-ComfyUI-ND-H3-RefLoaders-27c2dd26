@@ -1,0 +1,44 @@
+{
+ "description": {
+  "task": "h3_image",
+  "media": {
+   "pictures": [
+    {
+     "uid": "a",
+     "name": "a.png"
+    },
+    {
+     "uid": "b",
+     "name": "b.png"
+    }
+   ]
+  },
+  "refmods": [
+   {
+    "name": "Face",
+    "rows": [
+     {
+      "channel": "look",
+      "kind": "image",
+      "strength": 1.0
+     }
+    ]
+   }
+  ],
+  "refpacks": [
+   {
+    "name": "Style",
+    "role": "style",
+    "role_id": 1,
+    "entries": [
+     {
+      "kind": "image"
+     }
+    ]
+   }
+  ]
+ },
+ "map": "<Picture 1> = a.png (media)\n<Picture 2> = b.png (media)\n<Picture 3> = Face · look (RefMod)\n<Picture 4> = Style · entry 1 (RefPack)\n\n@Mod:Face -> <Picture 3>  [<Picture 3>]\n@Pack:Style (style 1): <Style 1> -> <Picture 4>\n\nWARNING: one warning",
+ "llm_compact": "MiniMax H3 references. Cite them by these exact tags in the prompt.\n- Face: <Picture 3>\n- Style (style): <Style 1>\nMedia:\n- <Picture 1>: a.png\n- <Picture 2>: b.png",
+ "llm_detailed": "MiniMax H3 references. Cite them by these exact tags in the prompt.\n- Face: <Picture 3>\n- Style (style): <Style 1>  [<Picture 4>]\nMedia:\n- <Picture 1>: a.png\n- <Picture 2>: b.png"
+}

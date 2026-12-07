@@ -1,0 +1,1334 @@
+{
+ "id": "2b44918d-854a-5e9d-b947-f85d7b2d6a84",
+ "revision": 0,
+ "last_node_id": 21,
+ "last_link_id": 25,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "UNETLoader",
+   "pos": [
+    -900,
+    0
+   ],
+   "size": [
+    330,
+    90
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      6
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "UNETLoader"
+   },
+   "widgets_values": [
+    "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+    "default"
+   ]
+  },
+  {
+   "id": 2,
+   "type": "CLIPLoader",
+   "pos": [
+    -900,
+    130
+   ],
+   "size": [
+    330,
+    110
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "CLIP",
+     "type": "CLIP",
+     "links": [
+      7,
+      25
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPLoader"
+   },
+   "widgets_values": [
+    "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+    "minimax",
+    "default"
+   ]
+  },
+  {
+   "id": 3,
+   "type": "VAELoader",
+   "pos": [
+    -900,
+    280
+   ],
+   "size": [
+    330,
+    70
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "VAE",
+     "type": "VAE",
+     "links": [
+      8,
+      18
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAELoader"
+   },
+   "widgets_values": [
+    "minimax_h3_video_vae_fp16.safetensors"
+   ]
+  },
+  {
+   "id": 4,
+   "type": "VAELoader",
+   "pos": [
+    -900,
+    390
+   ],
+   "size": [
+    330,
+    70
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "VAE",
+     "type": "VAE",
+     "links": [
+      9,
+      20
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAELoader"
+   },
+   "widgets_values": [
+    "minimax_h3_audio_vae_fp32.safetensors"
+   ],
+   "title": "Load audio VAE"
+  },
+  {
+   "id": 5,
+   "type": "NDH3MediaLoader",
+   "pos": [
+    -450,
+    -300
+   ],
+   "size": [
+    440,
+    380
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "media_state",
+     "type": "STRING",
+     "widget": {
+      "name": "media_state"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "media",
+     "type": "H3_REFS",
+     "links": [
+      1
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "NDH3MediaLoader"
+   },
+   "widgets_values": [
+    "{\"version\": 1, \"items\": [], \"blocks\": {\"pictures\": true, \"video\": true, \"audio\": true}}"
+   ]
+  },
+  {
+   "id": 6,
+   "type": "NDH3RefModStack",
+   "pos": [
+    -450,
+    120
+   ],
+   "size": [
+    440,
+    280
+   ],
+   "flags": {},
+   "order": 5,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "stack_state",
+     "type": "STRING",
+     "widget": {
+      "name": "stack_state"
+     },
+     "link": null
+    },
+    {
+     "name": "mods",
+     "type": "H3_REF_MODS",
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "mods",
+     "type": "H3_REF_MODS",
+     "links": [
+      2
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "NDH3RefModStack"
+   },
+   "widgets_values": [
+    "{\"picks\": [], \"budget\": 0}"
+   ]
+  },
+  {
+   "id": 7,
+   "type": "NDH3RefPackStack",
+   "pos": [
+    -450,
+    440
+   ],
+   "size": [
+    560,
+    360
+   ],
+   "flags": {},
+   "order": 6,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "stack_state",
+     "type": "STRING",
+     "widget": {
+      "name": "stack_state"
+     },
+     "link": null
+    },
+    {
+     "name": "refpacks",
+     "type": "BEXPLAINS_REFERENCES",
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "refpacks",
+     "type": "BEXPLAINS_REFERENCES",
+     "links": [
+      3
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "NDH3RefPackStack"
+   },
+   "widgets_values": [
+    "{\"version\": 1, \"rows\": [{\"uid\": \"rp1\", \"type\": \"pack\", \"file\": \"anna.safetensors\", \"name\": \"anna\", \"kind\": \"image\", \"role\": \"character\", \"role_id\": 0, \"weight\": 1.0, \"on\": true}, {\"uid\": \"rp2\", \"type\": \"pack\", \"file\": \"jacket.safetensors\", \"name\": \"jacket\", \"kind\": \"image\", \"role\": \"outfit\", \"role_id\": 0, \"weight\": 1.0, \"on\": true}, {\"uid\": \"rp3\", \"type\": \"pack\", \"file\": \"dance.safetensors\", \"name\": \"dance\", \"kind\": \"video\", \"role\": \"motion\", \"role_id\": 0, \"weight\": 1.0, \"on\": true}]}"
+   ]
+  },
+  {
+   "id": 8,
+   "type": "NDH3RefCollector",
+   "pos": [
+    150,
+    -300
+   ],
+   "size": [
+    300,
+    100
+   ],
+   "flags": {},
+   "order": 7,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "media",
+     "type": "H3_REFS",
+     "link": 1
+    },
+    {
+     "name": "mods",
+     "type": "H3_REF_MODS",
+     "link": 2
+    },
+    {
+     "name": "refpacks",
+     "type": "BEXPLAINS_REFERENCES",
+     "link": 3
+    }
+   ],
+   "outputs": [
+    {
+     "name": "refs",
+     "type": "ND_H3_REFS",
+     "links": [
+      4
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "NDH3RefCollector"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 9,
+   "type": "NDH3RefPrompt",
+   "pos": [
+    160,
+    -150
+   ],
+   "size": [
+    420,
+    220
+   ],
+   "flags": {},
+   "order": 8,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "text",
+     "type": "ND_H3_MENTION_TEXT",
+     "widget": {
+      "name": "text"
+     },
+     "link": null
+    },
+    {
+     "name": "refs",
+     "type": "ND_H3_REFS",
+     "link": 4
+    }
+   ],
+   "outputs": [
+    {
+     "name": "prompt_pack",
+     "type": "ND_H3_PROMPT_PACK",
+     "links": [
+      5,
+      10,
+      11
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "NDH3RefPrompt"
+   },
+   "widgets_values": [
+    "@Pack:anna walks past @Picture 2 like @Pack:dance, speaking with @Mod:Hero.voice"
+   ]
+  },
+  {
+   "id": 10,
+   "type": "NDH3ReferenceMap",
+   "pos": [
+    160,
+    120
+   ],
+   "size": [
+    420,
+    380
+   ],
+   "flags": {},
+   "order": 9,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "refs",
+     "type": "ND_H3_REFS,ND_H3_PROMPT_PACK",
+     "link": 5
+    },
+    {
+     "name": "media",
+     "type": "H3_REFS",
+     "link": null
+    },
+    {
+     "name": "mods",
+     "type": "H3_REF_MODS",
+     "link": null
+    },
+    {
+     "name": "refpacks",
+     "type": "BEXPLAINS_REFERENCES",
+     "link": null
+    },
+    {
+     "name": "prompt",
+     "type": "STRING",
+     "link": null
+    },
+    {
+     "name": "prompt_format",
+     "type": "COMBO",
+     "widget": {
+      "name": "prompt_format"
+     },
+     "link": null
+    },
+    {
+     "name": "auto_outfit",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "auto_outfit"
+     },
+     "link": null
+    },
+    {
+     "name": "allow_raw_prompt",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "allow_raw_prompt"
+     },
+     "link": null
+    },
+    {
+     "name": "previews",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "previews"
+     },
+     "link": null
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": null
+    },
+    {
+     "name": "audio_vae",
+     "type": "VAE",
+     "link": null
+    },
+    {
+     "name": "llm_style",
+     "type": "COMBO",
+     "widget": {
+      "name": "llm_style"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "reference_map",
+     "type": "STRING",
+     "links": []
+    },
+    {
+     "name": "reference_json",
+     "type": "STRING",
+     "links": []
+    },
+    {
+     "name": "llm_context",
+     "type": "STRING",
+     "links": []
+    },
+    {
+     "name": "compiled_prompt",
+     "type": "STRING",
+     "links": []
+    },
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "links": []
+    },
+    {
+     "name": "audio",
+     "type": "AUDIO",
+     "links": []
+    },
+    {
+     "name": "refs",
+     "type": "ND_H3_REFS",
+     "links": []
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "NDH3ReferenceMap"
+   },
+   "widgets_values": [
+    "H3 Video",
+    true,
+    false,
+    false,
+    "detailed"
+   ]
+  },
+  {
+   "id": 11,
+   "type": "NDH3RefEncode",
+   "pos": [
+    620,
+    0
+   ],
+   "size": [
+    420,
+    640
+   ],
+   "flags": {},
+   "order": 10,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 6
+    },
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 7
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 8
+    },
+    {
+     "name": "prompt",
+     "type": "STRING",
+     "widget": {
+      "name": "prompt"
+     },
+     "link": null
+    },
+    {
+     "name": "width",
+     "type": "INT",
+     "widget": {
+      "name": "width"
+     },
+     "link": null
+    },
+    {
+     "name": "height",
+     "type": "INT",
+     "widget": {
+      "name": "height"
+     },
+     "link": null
+    },
+    {
+     "name": "length",
+     "type": "INT",
+     "widget": {
+      "name": "length"
+     },
+     "link": null
+    },
+    {
+     "name": "generation_mode",
+     "type": "COMBO",
+     "widget": {
+      "name": "generation_mode"
+     },
+     "link": null
+    },
+    {
+     "name": "auto_outfit",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "auto_outfit"
+     },
+     "link": null
+    },
+    {
+     "name": "allow_raw_prompt",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "allow_raw_prompt"
+     },
+     "link": null
+    },
+    {
+     "name": "compress_motion",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "compress_motion"
+     },
+     "link": null
+    },
+    {
+     "name": "refs",
+     "type": "ND_H3_REFS,ND_H3_PROMPT_PACK",
+     "link": 10
+    },
+    {
+     "name": "media",
+     "type": "H3_REFS",
+     "link": null
+    },
+    {
+     "name": "mods",
+     "type": "H3_REF_MODS",
+     "link": null
+    },
+    {
+     "name": "refpacks",
+     "type": "BEXPLAINS_REFERENCES",
+     "link": null
+    },
+    {
+     "name": "audio_vae",
+     "type": "VAE",
+     "link": 9
+    },
+    {
+     "name": "prompt_mode",
+     "type": "COMBO",
+     "widget": {
+      "name": "prompt_mode"
+     },
+     "link": null
+    },
+    {
+     "name": "ref_image_size",
+     "type": "COMBO",
+     "widget": {
+      "name": "ref_image_size"
+     },
+     "link": null
+    },
+    {
+     "name": "reference_fps",
+     "type": "FLOAT",
+     "widget": {
+      "name": "reference_fps"
+     },
+     "link": null
+    },
+    {
+     "name": "stack_pictures",
+     "type": "COMBO",
+     "widget": {
+      "name": "stack_pictures"
+     },
+     "link": null
+    },
+    {
+     "name": "stack_pictures_n",
+     "type": "INT",
+     "widget": {
+      "name": "stack_pictures_n"
+     },
+     "link": null
+    },
+    {
+     "name": "voice_description_at_label",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "voice_description_at_label"
+     },
+     "link": null
+    },
+    {
+     "name": "max_total_tokens",
+     "type": "INT",
+     "widget": {
+      "name": "max_total_tokens"
+     },
+     "link": null
+    },
+    {
+     "name": "log_performance",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "log_performance"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "links": [
+      13
+     ]
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "links": [
+      14
+     ]
+    },
+    {
+     "name": "latent",
+     "type": "LATENT",
+     "links": [
+      16
+     ]
+    },
+    {
+     "name": "reference_map",
+     "type": "STRING",
+     "links": [
+      24
+     ]
+    },
+    {
+     "name": "reference_json",
+     "type": "STRING",
+     "links": []
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "NDH3RefEncode"
+   },
+   "widgets_values": [
+    "",
+    768,
+    448,
+    124,
+    "Auto",
+    true,
+    false,
+    false,
+    "Auto",
+    "match",
+    24.0,
+    "every 4th",
+    8,
+    false,
+    0,
+    false
+   ]
+  },
+  {
+   "id": 12,
+   "type": "NDH3PromptPackUnpack",
+   "pos": [
+    160,
+    760
+   ],
+   "size": [
+    300,
+    100
+   ],
+   "flags": {},
+   "order": 11,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "prompt_pack",
+     "type": "ND_H3_PROMPT_PACK",
+     "link": 11
+    }
+   ],
+   "outputs": [
+    {
+     "name": "prompt",
+     "type": "STRING",
+     "links": [
+      12
+     ]
+    },
+    {
+     "name": "refs",
+     "type": "ND_H3_REFS",
+     "links": []
+    },
+    {
+     "name": "reference_map",
+     "type": "STRING",
+     "links": []
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "NDH3PromptPackUnpack"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 13,
+   "type": "PreviewAny",
+   "pos": [
+    500,
+    760
+   ],
+   "size": [
+    420,
+    200
+   ],
+   "flags": {},
+   "order": 12,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "source",
+     "type": "*",
+     "link": 12
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "PreviewAny"
+   },
+   "widgets_values": [],
+   "title": "resolved prompt"
+  },
+  {
+   "id": 14,
+   "type": "KSampler",
+   "pos": [
+    1100,
+    0
+   ],
+   "size": [
+    320,
+    270
+   ],
+   "flags": {},
+   "order": 13,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 13
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 14
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 15
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 16
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      17,
+      19
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler"
+   },
+   "widgets_values": [
+    42,
+    "fixed",
+    30,
+    4.0,
+    "euler",
+    "simple",
+    1.0
+   ]
+  },
+  {
+   "id": 15,
+   "type": "VAEDecode",
+   "pos": [
+    1460,
+    0
+   ],
+   "size": [
+    220,
+    50
+   ],
+   "flags": {},
+   "order": 14,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 17
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 18
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      21
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 16,
+   "type": "VAEDecodeAudio",
+   "pos": [
+    1460,
+    100
+   ],
+   "size": [
+    220,
+    50
+   ],
+   "flags": {},
+   "order": 15,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 19
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 20
+    }
+   ],
+   "outputs": [
+    {
+     "name": "AUDIO",
+     "type": "AUDIO",
+     "links": [
+      22
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecodeAudio"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 17,
+   "type": "CreateVideo",
+   "pos": [
+    1720,
+    0
+   ],
+   "size": [
+    260,
+    80
+   ],
+   "flags": {},
+   "order": 16,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 21
+    },
+    {
+     "name": "audio",
+     "type": "AUDIO",
+     "link": 22
+    }
+   ],
+   "outputs": [
+    {
+     "name": "VIDEO",
+     "type": "VIDEO",
+     "links": [
+      23
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CreateVideo"
+   },
+   "widgets_values": [
+    24,
+    "auto",
+    "sRGB",
+    "auto",
+    "none"
+   ]
+  },
+  {
+   "id": 18,
+   "type": "SaveVideo",
+   "pos": [
+    2020,
+    0
+   ],
+   "size": [
+    360,
+    300
+   ],
+   "flags": {},
+   "order": 17,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "video",
+     "type": "VIDEO",
+     "link": 23
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveVideo"
+   },
+   "widgets_values": [
+    "video/ND_H3",
+    "auto",
+    "auto",
+    "auto"
+   ]
+  },
+  {
+   "id": 19,
+   "type": "PreviewAny",
+   "pos": [
+    1100,
+    340
+   ],
+   "size": [
+    420,
+    260
+   ],
+   "flags": {},
+   "order": 18,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "source",
+     "type": "*",
+     "link": 24
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "PreviewAny"
+   },
+   "widgets_values": [],
+   "title": "reference map"
+  },
+  {
+   "id": 20,
+   "type": "MarkdownNote",
+   "pos": [
+    160,
+    540
+   ],
+   "size": [
+    420,
+    200
+   ],
+   "flags": {},
+   "order": 19,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "MarkdownNote"
+   },
+   "widgets_values": [
+    "## Everything at once\nMedia first, then RefMods, then RefPacks: one counter per kind across all three. Type **@** in the Reference Prompt for a list of references; its one output, `prompt_pack`, goes straight into `refs` (Reference Encode uses its prompt while its own is empty). **Prompt Pack Unpack** splits it into prompt, refs and the map."
+   ]
+  },
+  {
+   "id": 21,
+   "type": "CLIPTextEncode",
+   "pos": [
+    620,
+    664
+   ],
+   "size": [
+    320,
+    90
+   ],
+   "flags": {},
+   "order": 21,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 25
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      15
+     ]
+    }
+   ],
+   "title": "empty (KSampler pin)",
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "widgets_values": [
+    ""
+   ]
+  }
+ ],
+ "links": [
+  [
+   1,
+   5,
+   0,
+   8,
+   0,
+   "H3_REFS"
+  ],
+  [
+   2,
+   6,
+   0,
+   8,
+   1,
+   "H3_REF_MODS"
+  ],
+  [
+   3,
+   7,
+   0,
+   8,
+   2,
+   "BEXPLAINS_REFERENCES"
+  ],
+  [
+   4,
+   8,
+   0,
+   9,
+   1,
+   "ND_H3_REFS"
+  ],
+  [
+   5,
+   9,
+   0,
+   10,
+   0,
+   "ND_H3_PROMPT_PACK"
+  ],
+  [
+   6,
+   1,
+   0,
+   11,
+   0,
+   "MODEL"
+  ],
+  [
+   7,
+   2,
+   0,
+   11,
+   1,
+   "CLIP"
+  ],
+  [
+   8,
+   3,
+   0,
+   11,
+   2,
+   "VAE"
+  ],
+  [
+   9,
+   4,
+   0,
+   11,
+   15,
+   "VAE"
+  ],
+  [
+   10,
+   9,
+   0,
+   11,
+   11,
+   "ND_H3_PROMPT_PACK"
+  ],
+  [
+   11,
+   9,
+   0,
+   12,
+   0,
+   "ND_H3_PROMPT_PACK"
+  ],
+  [
+   12,
+   12,
+   0,
+   13,
+   0,
+   "STRING"
+  ],
+  [
+   13,
+   11,
+   0,
+   14,
+   0,
+   "MODEL"
+  ],
+  [
+   14,
+   11,
+   1,
+   14,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   15,
+   21,
+   0,
+   14,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   16,
+   11,
+   2,
+   14,
+   3,
+   "LATENT"
+  ],
+  [
+   17,
+   14,
+   0,
+   15,
+   0,
+   "LATENT"
+  ],
+  [
+   18,
+   3,
+   0,
+   15,
+   1,
+   "VAE"
+  ],
+  [
+   19,
+   14,
+   0,
+   16,
+   0,
+   "LATENT"
+  ],
+  [
+   20,
+   4,
+   0,
+   16,
+   1,
+   "VAE"
+  ],
+  [
+   21,
+   15,
+   0,
+   17,
+   0,
+   "IMAGE"
+  ],
+  [
+   22,
+   16,
+   0,
+   17,
+   1,
+   "AUDIO"
+  ],
+  [
+   23,
+   17,
+   0,
+   18,
+   0,
+   "VIDEO"
+  ],
+  [
+   24,
+   11,
+   3,
+   19,
+   0,
+   "STRING"
+  ],
+  [
+   25,
+   2,
+   0,
+   21,
+   0,
+   "CLIP"
+  ]
+ ],
+ "groups": [],
+ "config": {},
+ "extra": {
+  "ds": {
+   "scale": 0.75,
+   "offset": [
+    0,
+    0
+   ]
+  }
+ },
+ "version": 0.4
+}

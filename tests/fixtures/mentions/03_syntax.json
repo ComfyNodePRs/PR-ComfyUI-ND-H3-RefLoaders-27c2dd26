@@ -1,0 +1,146 @@
+{
+ "description": {
+  "task": "h3_video",
+  "media": {
+   "pictures": [
+    {
+     "uid": "u1",
+     "name": "anna_face.png"
+    },
+    {
+     "uid": "u2",
+     "name": "street.png"
+    }
+   ],
+   "videos": [
+    {
+     "uid": "u3",
+     "name": "walk.mp4",
+     "paired_audio": true
+    }
+   ],
+   "audios": [
+    {
+     "uid": "u4",
+     "name": "rain.wav"
+    }
+   ]
+  },
+  "refmods": [
+   {
+    "name": "Hero",
+    "file": "characters/hero_visual",
+    "rows": [
+     {
+      "channel": "look",
+      "kind": "image",
+      "strength": 1.0
+     },
+     {
+      "channel": "look",
+      "kind": "image",
+      "strength": 1.0
+     },
+     {
+      "channel": "voice",
+      "kind": "audio",
+      "strength": 1.0
+     }
+    ],
+    "meta": {
+     "subject_name": "Hero",
+     "concept_type": "identity"
+    }
+   },
+   {
+    "name": "Robot",
+    "file": "robots/robot",
+    "rows": [
+     {
+      "channel": "look",
+      "kind": "video",
+      "strength": 1.0
+     }
+    ]
+   }
+  ],
+  "refpacks": [
+   {
+    "name": "Anna",
+    "file": "chars/anna.safetensors",
+    "role": "character",
+    "role_id": 1,
+    "entries": [
+     {
+      "kind": "image"
+     },
+     {
+      "kind": "image"
+     },
+     {
+      "kind": "image"
+     }
+    ]
+   },
+   {
+    "name": "Jacket",
+    "file": "outfits/jacket.safetensors",
+    "role": "outfit",
+    "role_id": 1,
+    "entries": [
+     {
+      "kind": "image"
+     }
+    ]
+   },
+   {
+    "name": "Dance",
+    "file": "motion/dance.safetensors",
+    "role": "motion",
+    "role_id": 1,
+    "entries": [
+     {
+      "kind": "video"
+     }
+    ]
+   }
+  ]
+ },
+ "text": "mail me@example.com, @@Mod:Hero, (@Mod:Hero), «@Pack:Anna», @Mod:[Hero]. @Mod:Hero.foo @Mod:Hero, done; @mod:hero @Mod:Hero#2 <Picture 3> by hand",
+ "expected": {
+  "resolved": "mail me@example.com, @Mod:Hero, (<Picture 3> <Audio 3>), «<Character 1>», <Picture 3> <Audio 3>. <Picture 3> <Audio 3>.foo <Picture 3> <Audio 3>, done; @mod:hero Hero <Picture 3> by hand",
+  "mentions": [
+   [
+    "@Mod:Hero",
+    "ok",
+    "<Picture 3> <Audio 3>"
+   ],
+   [
+    "@Pack:Anna",
+    "ok",
+    "<Character 1>"
+   ],
+   [
+    "@Mod:[Hero]",
+    "ok",
+    "<Picture 3> <Audio 3>"
+   ],
+   [
+    "@Mod:Hero",
+    "ok",
+    "<Picture 3> <Audio 3>"
+   ],
+   [
+    "@Mod:Hero",
+    "ok",
+    "<Picture 3> <Audio 3>"
+   ],
+   [
+    "@Mod:Hero#2",
+    "missing",
+    "Hero"
+   ]
+  ],
+  "warnings": 1
+ }
+}

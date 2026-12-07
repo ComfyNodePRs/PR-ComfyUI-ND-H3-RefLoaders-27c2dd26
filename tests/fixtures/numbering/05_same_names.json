@@ -1,0 +1,107 @@
+{
+ "description": {
+  "task": "h3_video",
+  "refmods": [
+   {
+    "name": "Twin",
+    "rows": [
+     {
+      "channel": "look",
+      "kind": "image",
+      "strength": 1.0
+     }
+    ]
+   },
+   {
+    "name": "Twin",
+    "rows": [
+     {
+      "channel": "look",
+      "kind": "image",
+      "strength": 1.0
+     },
+     {
+      "channel": "voice",
+      "kind": "audio",
+      "strength": 1.0
+     }
+    ]
+   }
+  ],
+  "refpacks": [
+   {
+    "name": "Twin",
+    "role": "subject",
+    "role_id": 1,
+    "entries": [
+     {
+      "kind": "image"
+     }
+    ]
+   }
+  ]
+ },
+ "expected": {
+  "labels": [
+   [
+    "r:Twin:look:1",
+    "<Picture 1>"
+   ],
+   [
+    "r:Twin:look:1",
+    "<Picture 2>"
+   ],
+   [
+    "r:Twin:voice:1",
+    "<Audio 1>"
+   ],
+   [
+    "p:Twin:0:1",
+    "<Picture 3>"
+   ]
+  ],
+  "counts": {
+   "image": 3,
+   "video": 0,
+   "audio": 1
+  },
+  "groups": [
+   {
+    "source": "refmod",
+    "name": "Twin",
+    "labels": [
+     "<Picture 1>"
+    ],
+    "first_copy": [
+     "<Picture 1>"
+    ],
+    "enabled": true
+   },
+   {
+    "source": "refmod",
+    "name": "Twin",
+    "labels": [
+     "<Picture 2>",
+     "<Audio 1>"
+    ],
+    "first_copy": [
+     "<Picture 2>",
+     "<Audio 1>"
+    ],
+    "enabled": true
+   },
+   {
+    "source": "refpack",
+    "name": "Twin",
+    "labels": [
+     "<Picture 3>"
+    ],
+    "first_copy": [
+     "<Picture 3>"
+    ],
+    "subject": "<Subject 1>",
+    "enabled": true
+   }
+  ]
+ }
+}

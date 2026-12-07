@@ -1,0 +1,112 @@
+{
+ "description": {
+  "task": "h3_video",
+  "media": {
+   "pictures": [
+    {
+     "uid": "u1",
+     "name": "anna_face.png"
+    },
+    {
+     "uid": "u2",
+     "name": "street.png"
+    }
+   ],
+   "videos": [
+    {
+     "uid": "u3",
+     "name": "walk.mp4",
+     "paired_audio": true
+    }
+   ],
+   "audios": [
+    {
+     "uid": "u4",
+     "name": "rain.wav"
+    }
+   ]
+  },
+  "refmods": [
+   {
+    "name": "Hero",
+    "file": "characters/hero_visual",
+    "rows": [
+     {
+      "channel": "look",
+      "kind": "image",
+      "strength": 1.0
+     },
+     {
+      "channel": "look",
+      "kind": "image",
+      "strength": 1.0
+     },
+     {
+      "channel": "voice",
+      "kind": "audio",
+      "strength": 1.0
+     }
+    ],
+    "meta": {
+     "subject_name": "Hero",
+     "concept_type": "identity"
+    }
+   },
+   {
+    "name": "Robot",
+    "file": "robots/robot",
+    "rows": [
+     {
+      "channel": "look",
+      "kind": "video",
+      "strength": 1.0
+     }
+    ]
+   }
+  ],
+  "refpacks": [
+   {
+    "name": "Anna",
+    "file": "chars/anna.safetensors",
+    "role": "character",
+    "role_id": 1,
+    "entries": [
+     {
+      "kind": "image"
+     },
+     {
+      "kind": "image"
+     },
+     {
+      "kind": "image"
+     }
+    ]
+   },
+   {
+    "name": "Jacket",
+    "file": "outfits/jacket.safetensors",
+    "role": "outfit",
+    "role_id": 1,
+    "entries": [
+     {
+      "kind": "image"
+     }
+    ]
+   },
+   {
+    "name": "Dance",
+    "file": "motion/dance.safetensors",
+    "role": "motion",
+    "role_id": 1,
+    "entries": [
+     {
+      "kind": "video"
+     }
+    ]
+   }
+  ]
+ },
+ "map": "<Picture 1> = anna_face.png (media)\n<Picture 2> = street.png (media)\n<Audio 1> = walk.mp4 (soundtrack) (media)\n<Video 1> = walk.mp4 (media)\n<Audio 2> = rain.wav (media)\n<Picture 3> = Hero · look (RefMod, copy 1 of 2)\n<Picture 4> = Hero · look (RefMod, copy 2 of 2)\n<Audio 3> = Hero · voice (RefMod)\n<Video 2> = Robot · look (RefMod)\n<Picture 5> = Anna · entry 1 (RefPack)\n<Picture 6> = Anna · entry 2 (RefPack)\n<Picture 7> = Anna · entry 3 (RefPack)\n<Picture 8> = Jacket · entry 1 (RefPack)\n<Video 3> = Dance · entry 1 (RefPack)\n\n@Mod:Hero -> <Picture 3> <Audio 3>  [<Picture 3>, <Picture 4>, <Audio 3>]\n@Mod:Robot -> <Video 2>  [<Video 2>]\n@Pack:Anna (character 1): <Character 1> -> <Subject 1> -> <Picture 5>, <Picture 6>, <Picture 7>\n@Pack:Jacket (outfit 1): <Outfit 1> -> <Picture 8>\n@Pack:Dance (motion 1): <Motion 1> -> <Video 3>\n\nWARNING: one warning",
+ "llm_compact": "MiniMax H3 references. Cite them by these exact tags in the prompt.\n- Hero: <Picture 3> <Audio 3>\n- Robot: <Video 2>\n- Anna (character): <Character 1>\n- Jacket (outfit): <Outfit 1>\n- Dance (motion): <Motion 1>\nMedia:\n- <Picture 1>: anna_face.png\n- <Picture 2>: street.png\n- <Audio 1>: walk.mp4 (soundtrack)\n- <Video 1>: walk.mp4\n- <Audio 2>: rain.wav",
+ "llm_detailed": "MiniMax H3 references. Cite them by these exact tags in the prompt.\n- Hero: <Picture 3> <Audio 3>\n    Concept: identity\n    Subject name: Hero\n- Robot: <Video 2>\n- Anna (character): <Character 1>  [<Picture 5>, <Picture 6>, <Picture 7>]\n- Jacket (outfit): <Outfit 1>  [<Picture 8>]\n- Dance (motion): <Motion 1>  [<Video 3>]\nMedia:\n- <Picture 1>: anna_face.png\n- <Picture 2>: street.png\n- <Audio 1>: walk.mp4 (soundtrack)\n- <Video 1>: walk.mp4\n- <Audio 2>: rain.wav"
+}

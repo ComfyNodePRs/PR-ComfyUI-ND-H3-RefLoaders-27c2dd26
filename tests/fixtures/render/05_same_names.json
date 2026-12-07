@@ -1,0 +1,47 @@
+{
+ "description": {
+  "task": "h3_video",
+  "refmods": [
+   {
+    "name": "Twin",
+    "rows": [
+     {
+      "channel": "look",
+      "kind": "image",
+      "strength": 1.0
+     }
+    ]
+   },
+   {
+    "name": "Twin",
+    "rows": [
+     {
+      "channel": "look",
+      "kind": "image",
+      "strength": 1.0
+     },
+     {
+      "channel": "voice",
+      "kind": "audio",
+      "strength": 1.0
+     }
+    ]
+   }
+  ],
+  "refpacks": [
+   {
+    "name": "Twin",
+    "role": "subject",
+    "role_id": 1,
+    "entries": [
+     {
+      "kind": "image"
+     }
+    ]
+   }
+  ]
+ },
+ "map": "<Picture 1> = Twin · look (RefMod)\n<Picture 2> = Twin · look (RefMod)\n<Audio 1> = Twin · voice (RefMod)\n<Picture 3> = Twin · entry 1 (RefPack)\n\n@Mod:Twin -> <Picture 1>  [<Picture 1>]\n@Mod:Twin -> <Picture 2> <Audio 1>  [<Picture 2>, <Audio 1>]\n@Pack:Twin (subject 1): <Subject 1> -> <Picture 3>\n\nWARNING: one warning",
+ "llm_compact": "MiniMax H3 references. Cite them by these exact tags in the prompt.\n- Twin: <Picture 1>\n- Twin: <Picture 2> <Audio 1>\n- Twin (subject): <Subject 1>",
+ "llm_detailed": "MiniMax H3 references. Cite them by these exact tags in the prompt.\n- Twin: <Picture 1>\n- Twin: <Picture 2> <Audio 1>\n- Twin (subject): <Subject 1>  [<Picture 3>]"
+}

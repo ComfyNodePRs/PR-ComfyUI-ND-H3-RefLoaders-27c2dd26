@@ -1,0 +1,91 @@
+{
+ "description": {
+  "task": "h3_image",
+  "media": {
+   "pictures": [
+    {
+     "uid": "a",
+     "name": "a.png"
+    },
+    {
+     "uid": "b",
+     "name": "b.png"
+    }
+   ]
+  },
+  "refmods": [
+   {
+    "name": "Face",
+    "rows": [
+     {
+      "channel": "look",
+      "kind": "image",
+      "strength": 1.0
+     }
+    ]
+   }
+  ],
+  "refpacks": [
+   {
+    "name": "Style",
+    "role": "style",
+    "role_id": 1,
+    "entries": [
+     {
+      "kind": "image"
+     }
+    ]
+   }
+  ]
+ },
+ "expected": {
+  "labels": [
+   [
+    "m:pic:a",
+    "<Picture 1>"
+   ],
+   [
+    "m:pic:b",
+    "<Picture 2>"
+   ],
+   [
+    "r:Face:look:1",
+    "<Picture 3>"
+   ],
+   [
+    "p:Style:0:1",
+    "<Picture 4>"
+   ]
+  ],
+  "counts": {
+   "image": 4,
+   "video": 0,
+   "audio": 0
+  },
+  "groups": [
+   {
+    "source": "refmod",
+    "name": "Face",
+    "labels": [
+     "<Picture 3>"
+    ],
+    "first_copy": [
+     "<Picture 3>"
+    ],
+    "enabled": true
+   },
+   {
+    "source": "refpack",
+    "name": "Style",
+    "labels": [
+     "<Picture 4>"
+    ],
+    "first_copy": [
+     "<Picture 4>"
+    ],
+    "alias": "<Style 1>",
+    "enabled": true
+   }
+  ]
+ }
+}

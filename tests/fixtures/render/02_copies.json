@@ -1,0 +1,92 @@
+{
+ "description": {
+  "task": "h3_video",
+  "media": {
+   "pictures": [
+    {
+     "uid": "p",
+     "name": "p.png"
+    }
+   ]
+  },
+  "refmods": [
+   {
+    "name": "Hero",
+    "rows": [
+     {
+      "channel": "look",
+      "kind": "image",
+      "strength": 1.0
+     },
+     {
+      "channel": "look",
+      "kind": "image",
+      "strength": 1.0
+     },
+     {
+      "channel": "look",
+      "kind": "image",
+      "strength": 0.7
+     },
+     {
+      "channel": "voice",
+      "kind": "audio",
+      "strength": 1.0
+     },
+     {
+      "channel": "voice",
+      "kind": "audio",
+      "strength": 0.5
+     }
+    ]
+   }
+  ],
+  "refpacks": [
+   {
+    "name": "Anna",
+    "role": "character",
+    "role_id": 1,
+    "strengths": [
+     1,
+     1,
+     0.7
+    ],
+    "entries": [
+     {
+      "kind": "image"
+     },
+     {
+      "kind": "image"
+     }
+    ]
+   },
+   {
+    "name": "Song",
+    "role": "audio",
+    "role_id": 1,
+    "strengths": [
+     1,
+     0.5
+    ],
+    "entries": [
+     {
+      "kind": "audio"
+     }
+    ]
+   },
+   {
+    "name": "Bob",
+    "role": "subject",
+    "role_id": 2,
+    "entries": [
+     {
+      "kind": "image"
+     }
+    ]
+   }
+  ]
+ },
+ "map": "<Picture 1> = p.png (media)\n<Picture 2> = Hero · look (RefMod, copy 1 of 3)\n<Picture 3> = Hero · look (RefMod, copy 2 of 3)\n<Picture 4> = Hero · look (RefMod, copy 3 of 3, strength 0.70)\n<Audio 1> = Hero · voice (RefMod, copy 1 of 2)\n<Audio 2> = Hero · voice (RefMod, copy 2 of 2, strength 0.50)\n<Picture 5> = Anna · entry 1 (RefPack, copy 1 of 3)\n<Picture 6> = Anna · entry 2 (RefPack, copy 1 of 3)\n<Picture 7> = Anna · entry 1 (RefPack, copy 2 of 3)\n<Picture 8> = Anna · entry 2 (RefPack, copy 2 of 3)\n<Picture 9> = Anna · entry 1 (RefPack, copy 3 of 3, strength 0.70)\n<Picture 10> = Anna · entry 2 (RefPack, copy 3 of 3, strength 0.70)\n<Picture 11> = Bob · entry 1 (RefPack)\n<Audio 3> = Song · entry 1 (RefPack, copy 1 of 2)\n<Audio 4> = Song · entry 1 (RefPack, copy 2 of 2, strength 0.50)\n\n@Mod:Hero -> <Picture 2> <Audio 1>  [<Picture 2>, <Picture 3>, <Picture 4>, <Audio 1>, <Audio 2>]\n@Pack:Anna (character 1): <Character 1> -> <Subject 1> -> <Picture 5>, <Picture 6>, <Picture 7>, <Picture 8>, <Picture 9>, <Picture 10>\n@Pack:Song (audio 1): audio -> <Audio 3>, <Audio 4>\n@Pack:Bob (subject 2): <Subject 2> -> <Picture 11>\n\nWARNING: one warning",
+ "llm_compact": "MiniMax H3 references. Cite them by these exact tags in the prompt.\n- Hero: <Picture 2> <Audio 1>\n- Anna (character): <Character 1>\n- Song (audio): <Audio 3>\n- Bob (subject): <Subject 2>\nMedia:\n- <Picture 1>: p.png",
+ "llm_detailed": "MiniMax H3 references. Cite them by these exact tags in the prompt.\n- Hero: <Picture 2> <Audio 1>\n- Anna (character): <Character 1>  [<Picture 5>, <Picture 6>, <Picture 7>, <Picture 8>, <Picture 9>, <Picture 10>]\n- Song (audio): <Audio 3>  [<Audio 3>, <Audio 4>]\n- Bob (subject): <Subject 2>  [<Picture 11>]\nMedia:\n- <Picture 1>: p.png"
+}

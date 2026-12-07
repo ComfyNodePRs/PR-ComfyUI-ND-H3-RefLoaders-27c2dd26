@@ -1,0 +1,964 @@
+{
+ "NDH3Duration": {
+  "dom": [],
+  "inputs": [
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "seconds",
+    "widget": true
+   }
+  ]
+ },
+ "NDH3MediaLoader": {
+  "dom": [
+   "ndml_panel"
+  ],
+  "inputs": [
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "media_state",
+    "widget": true
+   }
+  ]
+ },
+ "NDH3MediaSplitter": {
+  "dom": [],
+  "inputs": [
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "media",
+    "widget": false
+   }
+  ]
+ },
+ "NDH3PromptPackUnpack": {
+  "dom": [],
+  "inputs": [
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "prompt_pack",
+    "widget": false
+   }
+  ]
+ },
+ "NDH3RefCollector": {
+  "dom": [],
+  "inputs": [
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "media",
+    "widget": false
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "mods",
+    "widget": false
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "refpacks",
+    "widget": false
+   }
+  ]
+ },
+ "NDH3RefEncode": {
+  "dom": [],
+  "inputs": [
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "model",
+    "widget": false
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "clip",
+    "widget": false
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "vae",
+    "widget": false
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "prompt",
+    "widget": true
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "width",
+    "widget": true
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "height",
+    "widget": true
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "length",
+    "widget": true
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "generation_mode",
+    "widget": true
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "auto_outfit",
+    "widget": true
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "allow_raw_prompt",
+    "widget": true
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "compress_motion",
+    "widget": true
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "refs",
+    "widget": false
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "media",
+    "widget": false
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "mods",
+    "widget": false
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "refpacks",
+    "widget": false
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "audio_vae",
+    "widget": false
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "prompt_mode",
+    "widget": true
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "ref_image_size",
+    "widget": true
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "reference_fps",
+    "widget": true
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "stack_pictures",
+    "widget": true
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "stack_pictures_n",
+    "widget": true
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "voice_description_at_label",
+    "widget": true
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "max_total_tokens",
+    "widget": true
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "log_performance",
+    "widget": true
+   }
+  ]
+ },
+ "NDH3RefModCreate": {
+  "dom": [],
+  "inputs": [
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "name",
+    "widget": true
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "subfolder",
+    "widget": true
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "mode",
+    "widget": true
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "ref_resolution",
+    "widget": true
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "grid",
+    "widget": true
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "latent_frames",
+    "widget": true
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "refinement_steps",
+    "widget": true
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "max_tokens",
+    "widget": true
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "fit_mode",
+    "widget": true
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "pad_color",
+    "widget": true
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "audio_max_seconds",
+    "widget": true
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "concept_type",
+    "widget": true
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "description",
+    "widget": true
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "write_preview",
+    "widget": true
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "source",
+    "widget": true
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "subject_name",
+    "widget": true
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "appearance",
+    "widget": true
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "voice_description",
+    "widget": true
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "retained_attributes",
+    "widget": true
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "image",
+    "widget": false
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "audio",
+    "widget": false
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "vae",
+    "widget": false
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "audio_vae",
+    "widget": false
+   }
+  ]
+ },
+ "NDH3RefModEdit": {
+  "dom": [],
+  "inputs": [
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "file",
+    "widget": true
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "frames",
+    "widget": true
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "add",
+    "widget": true
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "voice",
+    "widget": true
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "latent_frames",
+    "widget": true
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "audio_max_seconds",
+    "widget": true
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "save_as",
+    "widget": true
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "vae",
+    "widget": false
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "audio_vae",
+    "widget": false
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "subject_name",
+    "widget": true
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "appearance",
+    "widget": true
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "voice_description",
+    "widget": true
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "retained_attributes",
+    "widget": true
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "fit_mode",
+    "widget": true
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "pad_color",
+    "widget": true
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "stored_blur",
+    "widget": true
+   }
+  ]
+ },
+ "NDH3RefModInspect": {
+  "dom": [],
+  "inputs": [
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "file",
+    "widget": true
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "view",
+    "widget": true
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "strength",
+    "widget": true
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "audio_seconds",
+    "widget": true
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "mods",
+    "widget": false
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "index",
+    "widget": true
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "vae",
+    "widget": false
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "audio_vae",
+    "widget": false
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "stored_blur",
+    "widget": true
+   }
+  ]
+ },
+ "NDH3RefModStack": {
+  "dom": [
+   "ndmr_panel"
+  ],
+  "inputs": [
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "stack_state",
+    "widget": true
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "mods",
+    "widget": false
+   }
+  ]
+ },
+ "NDH3RefModStoreFrames": {
+  "dom": [],
+  "inputs": [
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "files",
+    "widget": true
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "vae",
+    "widget": false
+   }
+  ]
+ },
+ "NDH3RefPackCreate": {
+  "dom": [],
+  "inputs": [
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "kind",
+    "widget": true
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "name",
+    "widget": true
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "subfolder",
+    "widget": true
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "overwrite",
+    "widget": true
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "reference_megapixels",
+    "widget": true
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "fps",
+    "widget": true
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "frame_policy",
+    "widget": true
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "fit_mode",
+    "widget": true
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "pad_color",
+    "widget": true
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "write_preview",
+    "widget": true
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "source",
+    "widget": true
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "images",
+    "widget": false
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "frames",
+    "widget": false
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "audio",
+    "widget": false
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "vae",
+    "widget": false
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "audio_vae",
+    "widget": false
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "refmod_file",
+    "widget": true
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "ref_type",
+    "widget": true
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "subject_name",
+    "widget": true
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "appearance",
+    "widget": true
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "retained_attributes",
+    "widget": true
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "voice_description",
+    "widget": true
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "description",
+    "widget": true
+   }
+  ]
+ },
+ "NDH3RefPackEdit": {
+  "dom": [],
+  "inputs": [
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "file",
+    "widget": true
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "remove",
+    "widget": true
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "order",
+    "widget": true
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "reference_megapixels",
+    "widget": true
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "fps",
+    "widget": true
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "frame_policy",
+    "widget": true
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "fit_mode",
+    "widget": true
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "pad_color",
+    "widget": true
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "save_as",
+    "widget": true
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "overwrite",
+    "widget": true
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "images",
+    "widget": false
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "frames",
+    "widget": false
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "audio",
+    "widget": false
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "vae",
+    "widget": false
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "audio_vae",
+    "widget": false
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "source",
+    "widget": true
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "write_preview",
+    "widget": true
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "metadata",
+    "widget": true
+   }
+  ]
+ },
+ "NDH3RefPackSceneLoad": {
+  "dom": [],
+  "inputs": [
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "filename",
+    "widget": true
+   }
+  ]
+ },
+ "NDH3RefPackSceneSave": {
+  "dom": [],
+  "inputs": [
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "refpacks",
+    "widget": false
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "filename",
+    "widget": true
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "overwrite",
+    "widget": true
+   }
+  ]
+ },
+ "NDH3RefPackStack": {
+  "dom": [
+   "ndrp_panel"
+  ],
+  "inputs": [
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "stack_state",
+    "widget": true
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "refpacks",
+    "widget": false
+   }
+  ]
+ },
+ "NDH3RefPrompt": {
+  "dom": [],
+  "inputs": [
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "text",
+    "widget": true
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "refs",
+    "widget": false
+   }
+  ]
+ },
+ "NDH3ReferenceMap": {
+  "dom": [
+   "ndrm_panel"
+  ],
+  "inputs": [
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "refs",
+    "widget": false
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "media",
+    "widget": false
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "mods",
+    "widget": false
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "refpacks",
+    "widget": false
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": true,
+    "name": "prompt",
+    "widget": false
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "prompt_format",
+    "widget": true
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "auto_outfit",
+    "widget": true
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "allow_raw_prompt",
+    "widget": true
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "previews",
+    "widget": true
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "vae",
+    "widget": false
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "audio_vae",
+    "widget": false
+   },
+   {
+    "control_after_generate": false,
+    "forceInput": false,
+    "name": "llm_style",
+    "widget": true
+   }
+  ]
+ }
+}

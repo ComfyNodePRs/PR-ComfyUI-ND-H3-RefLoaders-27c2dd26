@@ -1,0 +1,219 @@
+{
+ "description": {
+  "task": "h3_video",
+  "media": {
+   "pictures": [
+    {
+     "uid": "p",
+     "name": "p.png"
+    }
+   ]
+  },
+  "refmods": [
+   {
+    "name": "Hero",
+    "rows": [
+     {
+      "channel": "look",
+      "kind": "image",
+      "strength": 1.0
+     },
+     {
+      "channel": "look",
+      "kind": "image",
+      "strength": 1.0
+     },
+     {
+      "channel": "look",
+      "kind": "image",
+      "strength": 0.7
+     },
+     {
+      "channel": "voice",
+      "kind": "audio",
+      "strength": 1.0
+     },
+     {
+      "channel": "voice",
+      "kind": "audio",
+      "strength": 0.5
+     }
+    ]
+   }
+  ],
+  "refpacks": [
+   {
+    "name": "Anna",
+    "role": "character",
+    "role_id": 1,
+    "strengths": [
+     1,
+     1,
+     0.7
+    ],
+    "entries": [
+     {
+      "kind": "image"
+     },
+     {
+      "kind": "image"
+     }
+    ]
+   },
+   {
+    "name": "Song",
+    "role": "audio",
+    "role_id": 1,
+    "strengths": [
+     1,
+     0.5
+    ],
+    "entries": [
+     {
+      "kind": "audio"
+     }
+    ]
+   },
+   {
+    "name": "Bob",
+    "role": "subject",
+    "role_id": 2,
+    "entries": [
+     {
+      "kind": "image"
+     }
+    ]
+   }
+  ]
+ },
+ "expected": {
+  "labels": [
+   [
+    "m:pic:p",
+    "<Picture 1>"
+   ],
+   [
+    "r:Hero:look:1",
+    "<Picture 2>"
+   ],
+   [
+    "r:Hero:look:2",
+    "<Picture 3>"
+   ],
+   [
+    "r:Hero:look:3",
+    "<Picture 4>"
+   ],
+   [
+    "r:Hero:voice:1",
+    "<Audio 1>"
+   ],
+   [
+    "r:Hero:voice:2",
+    "<Audio 2>"
+   ],
+   [
+    "p:Anna:0:1",
+    "<Picture 5>"
+   ],
+   [
+    "p:Anna:1:1",
+    "<Picture 6>"
+   ],
+   [
+    "p:Anna:0:2",
+    "<Picture 7>"
+   ],
+   [
+    "p:Anna:1:2",
+    "<Picture 8>"
+   ],
+   [
+    "p:Anna:0:3",
+    "<Picture 9>"
+   ],
+   [
+    "p:Anna:1:3",
+    "<Picture 10>"
+   ],
+   [
+    "p:Bob:0:1",
+    "<Picture 11>"
+   ],
+   [
+    "p:Song:0:1",
+    "<Audio 3>"
+   ],
+   [
+    "p:Song:0:2",
+    "<Audio 4>"
+   ]
+  ],
+  "counts": {
+   "image": 11,
+   "video": 0,
+   "audio": 4
+  },
+  "groups": [
+   {
+    "source": "refmod",
+    "name": "Hero",
+    "labels": [
+     "<Picture 2>",
+     "<Picture 3>",
+     "<Picture 4>",
+     "<Audio 1>",
+     "<Audio 2>"
+    ],
+    "first_copy": [
+     "<Picture 2>",
+     "<Audio 1>"
+    ],
+    "enabled": true
+   },
+   {
+    "source": "refpack",
+    "name": "Anna",
+    "labels": [
+     "<Picture 5>",
+     "<Picture 6>",
+     "<Picture 7>",
+     "<Picture 8>",
+     "<Picture 9>",
+     "<Picture 10>"
+    ],
+    "first_copy": [
+     "<Picture 5>",
+     "<Picture 6>"
+    ],
+    "alias": "<Character 1>",
+    "subject": "<Subject 1>",
+    "enabled": true
+   },
+   {
+    "source": "refpack",
+    "name": "Song",
+    "labels": [
+     "<Audio 3>",
+     "<Audio 4>"
+    ],
+    "first_copy": [
+     "<Audio 3>"
+    ],
+    "enabled": true
+   },
+   {
+    "source": "refpack",
+    "name": "Bob",
+    "labels": [
+     "<Picture 11>"
+    ],
+    "first_copy": [
+     "<Picture 11>"
+    ],
+    "subject": "<Subject 2>",
+    "enabled": true
+   }
+  ]
+ }
+}

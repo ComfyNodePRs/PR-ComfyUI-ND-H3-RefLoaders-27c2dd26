@@ -1,0 +1,146 @@
+{
+ "description": {
+  "task": "h3_video",
+  "media": {
+   "pictures": [
+    {
+     "uid": "u1",
+     "name": "anna_face.png"
+    },
+    {
+     "uid": "u2",
+     "name": "street.png"
+    }
+   ],
+   "videos": [
+    {
+     "uid": "u3",
+     "name": "walk.mp4",
+     "paired_audio": true
+    }
+   ],
+   "audios": [
+    {
+     "uid": "u4",
+     "name": "rain.wav"
+    }
+   ]
+  },
+  "refmods": [
+   {
+    "name": "Hero",
+    "file": "characters/hero_visual",
+    "rows": [
+     {
+      "channel": "look",
+      "kind": "image",
+      "strength": 1.0
+     },
+     {
+      "channel": "look",
+      "kind": "image",
+      "strength": 1.0
+     },
+     {
+      "channel": "voice",
+      "kind": "audio",
+      "strength": 1.0
+     }
+    ],
+    "meta": {
+     "subject_name": "Hero",
+     "concept_type": "identity"
+    }
+   },
+   {
+    "name": "Robot",
+    "file": "robots/robot",
+    "rows": [
+     {
+      "channel": "look",
+      "kind": "video",
+      "strength": 1.0
+     }
+    ]
+   }
+  ],
+  "refpacks": [
+   {
+    "name": "Anna",
+    "file": "chars/anna.safetensors",
+    "role": "character",
+    "role_id": 1,
+    "entries": [
+     {
+      "kind": "image"
+     },
+     {
+      "kind": "image"
+     },
+     {
+      "kind": "image"
+     }
+    ]
+   },
+   {
+    "name": "Jacket",
+    "file": "outfits/jacket.safetensors",
+    "role": "outfit",
+    "role_id": 1,
+    "entries": [
+     {
+      "kind": "image"
+     }
+    ]
+   },
+   {
+    "name": "Dance",
+    "file": "motion/dance.safetensors",
+    "role": "motion",
+    "role_id": 1,
+    "entries": [
+     {
+      "kind": "video"
+     }
+    ]
+   }
+  ]
+ },
+ "text": "@Mod:Hero.Picture @Mod:Hero.Video @Mod:Robot.Video @Pack:Anna.Picture @Pack:Anna.Video @Pack:Dance.Video",
+ "expected": {
+  "resolved": "<Picture 3> Hero <Video 2> <Picture 5> <Picture 6> <Picture 7> Anna <Video 3>",
+  "mentions": [
+   [
+    "@Mod:Hero.Picture",
+    "ok",
+    "<Picture 3>"
+   ],
+   [
+    "@Mod:Hero.Video",
+    "missing",
+    "Hero"
+   ],
+   [
+    "@Mod:Robot.Video",
+    "ok",
+    "<Video 2>"
+   ],
+   [
+    "@Pack:Anna.Picture",
+    "ok",
+    "<Picture 5> <Picture 6> <Picture 7>"
+   ],
+   [
+    "@Pack:Anna.Video",
+    "missing",
+    "Anna"
+   ],
+   [
+    "@Pack:Dance.Video",
+    "ok",
+    "<Video 3>"
+   ]
+  ],
+  "warnings": 2
+ }
+}

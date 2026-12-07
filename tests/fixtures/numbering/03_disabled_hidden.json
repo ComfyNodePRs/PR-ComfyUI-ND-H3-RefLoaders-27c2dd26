@@ -1,0 +1,242 @@
+{
+ "description": {
+  "task": "h3_video",
+  "media": {
+   "pictures": [
+    {
+     "uid": "p1",
+     "name": "a.png"
+    }
+   ],
+   "videos": [
+    {
+     "uid": "v1",
+     "name": "mute.mp4",
+     "paired_audio": false
+    },
+    {
+     "uid": "v2",
+     "name": "loud.mp4",
+     "paired_audio": true
+    }
+   ],
+   "audios": [
+    {
+     "uid": "v3:audio",
+     "name": "talk.mp4 (soundtrack)"
+    }
+   ],
+   "hidden": 2
+  },
+  "refmods": [
+   {
+    "name": "Off",
+    "enabled": false,
+    "rows": [
+     {
+      "channel": "look",
+      "kind": "image",
+      "strength": 1.0
+     }
+    ]
+   },
+   {
+    "name": "Zero",
+    "rows": [
+     {
+      "channel": "look",
+      "kind": "image",
+      "strength": 0
+     }
+    ]
+   },
+   {
+    "name": "Voice",
+    "rows": [
+     {
+      "channel": "voice",
+      "kind": "audio",
+      "strength": 1.0
+     }
+    ]
+   }
+  ],
+  "refpacks": [
+   {
+    "name": "Gone",
+    "enabled": false,
+    "role": "character",
+    "role_id": 1,
+    "entries": [
+     {
+      "kind": "image"
+     }
+    ]
+   },
+   {
+    "name": "Kept",
+    "role": "item",
+    "role_id": 1,
+    "entries": [
+     {
+      "kind": "image"
+     }
+    ]
+   },
+   {
+    "name": "Place",
+    "role": "location",
+    "role_id": 1,
+    "entries": [
+     {
+      "kind": "image"
+     },
+     {
+      "kind": "image"
+     }
+    ]
+   },
+   {
+    "name": "Clip",
+    "role": "video",
+    "role_id": 1,
+    "entries": [
+     {
+      "kind": "video"
+     },
+     {
+      "kind": "video"
+     }
+    ]
+   }
+  ]
+ },
+ "expected": {
+  "labels": [
+   [
+    "m:pic:p1",
+    "<Picture 1>"
+   ],
+   [
+    "m:vid:v1",
+    "<Video 1>"
+   ],
+   [
+    "m:vaud:v2",
+    "<Audio 1>"
+   ],
+   [
+    "m:vid:v2",
+    "<Video 2>"
+   ],
+   [
+    "m:aud:v3:audio",
+    "<Audio 2>"
+   ],
+   [
+    "r:Voice:voice:1",
+    "<Audio 3>"
+   ],
+   [
+    "p:Kept:0:1",
+    "<Picture 2>"
+   ],
+   [
+    "p:Place:0:1",
+    "<Picture 3>"
+   ],
+   [
+    "p:Place:1:1",
+    "<Picture 4>"
+   ],
+   [
+    "p:Clip:0:1",
+    "<Video 3>"
+   ],
+   [
+    "p:Clip:1:1",
+    "<Video 4>"
+   ]
+  ],
+  "counts": {
+   "image": 4,
+   "video": 4,
+   "audio": 3
+  },
+  "groups": [
+   {
+    "source": "refmod",
+    "name": "Off",
+    "labels": [],
+    "first_copy": [],
+    "enabled": false
+   },
+   {
+    "source": "refmod",
+    "name": "Zero",
+    "labels": [],
+    "first_copy": [],
+    "enabled": true
+   },
+   {
+    "source": "refmod",
+    "name": "Voice",
+    "labels": [
+     "<Audio 3>"
+    ],
+    "first_copy": [
+     "<Audio 3>"
+    ],
+    "enabled": true
+   },
+   {
+    "source": "refpack",
+    "name": "Gone",
+    "labels": [],
+    "first_copy": [],
+    "alias": "<Character 1>",
+    "enabled": false
+   },
+   {
+    "source": "refpack",
+    "name": "Kept",
+    "labels": [
+     "<Picture 2>"
+    ],
+    "first_copy": [
+     "<Picture 2>"
+    ],
+    "alias": "<Item 1>",
+    "subject": "<Subject 1>",
+    "enabled": true
+   },
+   {
+    "source": "refpack",
+    "name": "Place",
+    "labels": [
+     "<Picture 3>",
+     "<Picture 4>"
+    ],
+    "first_copy": [
+     "<Picture 3>",
+     "<Picture 4>"
+    ],
+    "alias": "<Location 1>",
+    "enabled": true
+   },
+   {
+    "source": "refpack",
+    "name": "Clip",
+    "labels": [
+     "<Video 3>",
+     "<Video 4>"
+    ],
+    "first_copy": [
+     "<Video 3>",
+     "<Video 4>"
+    ],
+    "enabled": true
+   }
+  ]
+ }
+}
