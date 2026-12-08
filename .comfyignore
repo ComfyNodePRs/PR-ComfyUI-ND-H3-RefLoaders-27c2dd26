@@ -1,0 +1,15 @@
+# Исключается из пакета Comfy Registry
+.github/
+__pycache__/
+*.py[cod]
+.idea/
+.vscode/
+*.zip
+*.log
+tests/
+tools/
+docs/
+workflows/
+CHANGELOG.md
+DECISIONS.md
+package.json

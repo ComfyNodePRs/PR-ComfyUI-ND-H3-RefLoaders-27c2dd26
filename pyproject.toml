@@ -5,7 +5,6 @@ description = "Standalone MiniMax H3 reference loaders for ComfyUI: Media Loader
 license = { file = "LICENSE" }
 requires-python = ">=3.10"
 classifiers = ["Operating System :: OS Independent"]
-# PyAV is only needed for video references; left unpinned to avoid clashing with other packs.
 dependencies = ["av", "safetensors"]
 
 [project.urls]
@@ -17,7 +16,3 @@ PublisherId = "neural-dreamer"
 DisplayName = "ND H3 RefLoaders"
 Icon = ""
 requires-comfyui = ">=0.46.0"
-
-[tool.pytest.ini_options]
-testpaths = ["tests/py"]
-markers = ["h3: needs real MiniMax H3 weights (skipped by default)"]
