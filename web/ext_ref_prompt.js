@@ -28,7 +28,7 @@ export const MENTION_TYPE = "ND_H3_MENTION_TEXT";
  */
 function taOf(w, node = w?.node || w?._node) {
   const own = (w?.element?.tagName === "TEXTAREA" ? w.element : w?.inputEl) || null;
-  if (own?.isConnected) return own;
+
   const shown = app.canvas?.graph;
   if (node?.id != null && w?.name && (!shown || !node.graph || node.graph === shown)) {
     const esc = (s) => (globalThis.CSS?.escape ? CSS.escape(s) : String(s).replace(/"/g, '\\"'));
@@ -38,6 +38,7 @@ function taOf(w, node = w?.node || w?._node) {
   }
   return own;
 }
+const fields = new WeakMap();        // widget -> last mounted textarea
 const decorated = new WeakMap();      // textarea -> MentionDecorator
 loadLibrary().then((lib) => { globalThis.__ndh3rlLib = lib; }).catch(() => {});
 
@@ -66,9 +67,24 @@ function previewsFor(promptNode) {
   };
 }
 
-function decorate(widget, promptNode) {
-  const ta = taOf(widget);
-  if (!ta || decorated.has(ta) || !promptNode) return null;
+function decorate(widget, promptNode, host = promptNode) {
+  const ta = taOf(widget, host);
+  const old = fields.get(widget);
+  if (old && old !== ta) {
+    decorated.get(old)?.destroy();
+    decorated.delete(old);
+    fields.delete(widget);
+  }
+  if (!ta?.isConnected || !promptNode) return null;
+  fields.set(widget, ta);
+  const previous = decorated.get(ta);
+  // An embedded node is actually on the panel. Other graph fields are covered.
+  if (document.documentElement.classList.contains("ndk-um-open") && !ta.closest(".ndk-uimode")) {
+    if (previous && !previous.dead) previous.destroy();
+    decorated.delete(ta);
+    return null;
+  }
+  if (previous && !previous.dead) return previous;
   const d = new MentionDecorator(ta, {
     getIndex: () => indexFor(promptNode),
     previews: previewsFor(promptNode),
@@ -114,7 +130,7 @@ function tick() {
   const graphs = new Set([app.graph, app.canvas?.graph].filter(Boolean));
   for (const g of graphs) {
     for (const [n, w, promptNode] of textWidgets(g)) {
-      if (taOf(w, n)) decorate(w, promptNode);
+      decorate(w, promptNode, n);
       if (n === promptNode) trackMedia(promptNode, w);
     }
   }
@@ -122,7 +138,11 @@ function tick() {
 
 app.registerExtension({
   name: "ND.H3RefLoaders.ReferencePrompt",
-  setup() { setInterval(() => { try { tick(); } catch (e) { /* graph mid-change */ } }, 1000); },
+  setup() {
+    const refresh = () => { try { tick(); } catch { /* graph mid-change */ } };
+    window.addEventListener("nd-uimode", refresh);
+    setInterval(refresh, 1000);
+  },
   /** 0.1.1 workflows: give old three-output Reference Prompts an Unpack node (D11.11). */
   afterConfigureGraph() {
     const graphs = [app.graph, ...(app.graph?.subgraphs?.values?.() || [])];
@@ -149,7 +169,7 @@ app.registerExtension({
           console.warn("[ND H3] mention widget fell back to a text widget", err);
           res = { widget: node.addWidget("text", inputName, spec[1].default, () => {}, {}) };
         }
-        setTimeout(() => { try { decorate(res.widget, promptNodeFor(node, inputName) || node); } catch (e) { /* later tick */ } }, 0);
+        setTimeout(() => { try { decorate(res.widget, promptNodeFor(node, inputName) || node, node); } catch (e) { /* later tick */ } }, 0);
         return res;
       },
     };

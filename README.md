@@ -5,7 +5,7 @@ for every reference, a single encoder, a Reference Map for language models and a
 Works on its own: Fantastic Prompt Builder, RefMods or RefPacks do not need to be installed (their files and
 link types are compatible both ways).
 
-**Version 1.0.0** · MIT · ComfyUI 0.46 or newer
+**Version 1.0.1** · MIT · ComfyUI 0.46 or newer
 
 *Русская версия: [README_RU.md](README_RU.md).*
 
@@ -73,7 +73,7 @@ prompt written by an LLM from `llm_context` (short system prompt: [docs/llm_inst
 
 ## Install
 
-**1.0.0.** ComfyUI 0.46 or newer (native MiniMax H3) and Python 3.10+.
+**1.0.1.** ComfyUI 0.46 or newer (native MiniMax H3) and Python 3.10+.
 
 ```bash
 cd ComfyUI/custom_nodes

@@ -1,6 +1,6 @@
 [project]
 name = "comfyui-nd-h3-refloaders"
-version = "1.0.0"
+version = "1.0.1"
 description = "Standalone MiniMax H3 reference loaders for ComfyUI: Media Loader, RefMod and RefPack stacks, one numbering for every reference, a unified encoder, a Reference Map for LLMs and a prompt box with @-mentions."
 license = { file = "LICENSE" }
 requires-python = ">=3.10"

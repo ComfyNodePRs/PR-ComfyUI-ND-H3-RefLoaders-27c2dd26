@@ -5,7 +5,7 @@
 самостоятельно: Fantastic Prompt Builder, RefMods и RefPacks ставить не нужно (их файлы и типы связей совместимы
 в обе стороны).
 
-**Версия 1.0.0** · MIT · ComfyUI 0.46 или новее
+**Версия 1.0.1** · MIT · ComfyUI 0.46 или новее
 
 *English version: [README.md](README.md).*
 
@@ -48,7 +48,7 @@ location, motion; Auto outfit; веса 0.7 и 2.0) · 04 всё вместе с
 
 ## Установка
 
-**1.0.0.** Нужен ComfyUI 0.46 или новее (родной MiniMax H3) и Python 3.10+.
+**1.0.1.** Нужен ComfyUI 0.46 или новее (родной MiniMax H3) и Python 3.10+.
 
 ```bash
 cd ComfyUI/custom_nodes

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1
+
+- Restored reference highlighting, `@` completion and hover previews when ComfyUI recreates the Reference Prompt input or when returning from ND UI to the graph.
+- Suspended the mention editor on graph fields covered by ND UI. The prompt widget in ND UI and native prompts embedded in the panel keep their mention support.
+
 ## 1.0.0
 
 First public release. The 0.1.x notes below were never published; they are part of 1.0.0.
